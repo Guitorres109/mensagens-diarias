@@ -1,0 +1,139 @@
+/* ===== Estilos gerais ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #f2e1c1, #d9c4a8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 50px;
+    color: #5a2c1d;
+}
+
+h1 {
+    color: #b22222;
+    text-align: center;
+    padding: 0 10px;
+}
+
+/* ===== Container do bilhete ===== */
+.papel-container {
+    width: 90%;
+    max-width: 400px;
+    aspect-ratio: 2 / 1; /* Mantém proporção aproximada de 400x180 */
+    perspective: 1000px;
+    position: relative;
+    margin-top: 50px;
+    cursor: pointer;
+}
+
+/* ===== Metades do bilhete ===== */
+.papel-left, .papel-right {
+    width: 50%;
+    height: 100%;
+    background: #fdf0c5;
+    border: 2px solid #bfa67a;
+    border-radius: 5px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.2), 5px 5px 20px rgba(0,0,0,0.3);
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+
+    /* Textura de papel antigo */
+    background-image:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.03), rgba(0,0,0,0.03) 2px, transparent 2px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.03) 2px, transparent 2px, transparent 4px);
+}
+
+/* Bordas curvadas mais realistas */
+.papel-left::before, .papel-right::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 15%; /* Ajusta altura proporcional */
+    top: 0;
+    border-radius: 50% 50% 0 0;
+    background: rgba(0,0,0,0.05);
+}
+
+.papel-left {
+    left: 0;
+    transform-origin: right center;
+}
+
+.papel-right {
+    right: 0;
+    transform-origin: left center;
+}
+
+/* Conteúdo do bilhete */
+.conteudo {
+    color: #5a2c1d;
+    font-size: 1rem;
+    padding: 10px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Coração central */
+.coracao {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 2.5rem;
+    color: #ff0000;
+    pointer-events: none;
+    animation: aparecer-coracao ease;
+}
+
+/* Partículas de corações flutuantes */
+.particula {
+    position: absolute;
+    font-size: 1rem;
+    opacity: 0.8;
+    animation: flutuar 3s linear infinite;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(0px) scale(0.5); opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-80px) scale(1); opacity: 0; }
+}
+
+@keyframes aparecer-coracao {
+    0%, 30%, 70%, 100% { transform: translate(-50%, -50%) scale(0); }
+    50% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ===== Media Queries para telas pequenas ===== */
+@media (max-width: 480px) {
+    .papel-container {
+        max-width: 90%;
+        margin-top: 30px;
+    }
+
+    .conteudo {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .coracao {
+        font-size: 2rem;
+    }
+
+    .papel-left::before, .papel-right::before {
+        height: 12%;
+    }
+}
