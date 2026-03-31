@@ -6,7 +6,7 @@ html {
 
 body {
     font-family: 'Georgia', serif;
-    background: linear-gradient(135deg, #f2e1c1, #d9c4a8);
+    background: linear-gradient(135deg, #ecc2f0, #55007c);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -18,7 +18,7 @@ body {
 }
 
 h1 {
-    color: #b22222;
+    color: #790000;
     text-align: center;
     padding: 0 10px;
 }
@@ -82,7 +82,7 @@ h1 {
     color: #5a2c1d;
     font-size: 1rem;
     padding: 10px;
-    text-align: center;
+    text-align: left;
     line-height: 1.4;
 }
 
